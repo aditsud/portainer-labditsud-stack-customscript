@@ -1,0 +1,15 @@
+services:
+  playwright:
+    image: playwright-labditsud:v1
+    container_name: playwright
+    working_dir: /app
+    ipc: host
+    volumes:
+      - /HDDPool/WebAppDataset/node20/playwright:/app
+    ports:
+      - "9323:9323"
+    restart: unless-stopped
+    command: >
+      bash -c '
+        node server.js
+      '
